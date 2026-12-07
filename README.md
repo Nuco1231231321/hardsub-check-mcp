@@ -72,7 +72,9 @@ npm test
 
 ## MCP Registry & Inspector
 
-Browse `hardsub-check-mcp` tools or test the server using [Glama MCP Servers](https://glama.ai/mcp/servers) and [MCP Inspector](https://glama.ai/mcp/inspector).
+[![Nuco1231231321/hardsub-check-mcp MCP server](https://glama.ai/mcp/servers/Nuco1231231321/hardsub-check-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Nuco1231231321/hardsub-check-mcp)
+
+Browse `hardsub-check-mcp` tools, check its quality score on [Glama](https://glama.ai/mcp/servers/Nuco1231231321/hardsub-check-mcp), or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 
