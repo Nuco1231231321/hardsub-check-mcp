@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nuco1231231321/hardsub-check-mcp",
+  "title": "hardsub-check-mcp",
+  "description": "Zero-dependency Node.js CLI & MCP server to inspect soft vs burned-in video subtitles using ffprobe/ffmpeg and generate safe lossless cleanup & 3-frame boundary QA commands.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Nuco1231231321/hardsub-check-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://cleanvideotext.com/remove-subtitles-from-video",
+  "tools": [
+    {
+      "name": "inspect_video_subtitles",
+      "description": "Probe a local MP4/MOV/MKV/WebM file via ffprobe/ffmpeg to detect whether visible captions are removable soft subtitle tracks or burned-in hardsubs."
+    },
+    {
+      "name": "build_ffmpeg_cleanup_command",
+      "description": "Generate exact FFmpeg commands for lossless soft-subtitle stripping, 5-second motion test slicing, bottom caption cropping, or static delogo."
+    },
+    {
+      "name": "build_boundary_frame_checks",
+      "description": "Generate 3-frame PNG extraction commands (cue entry, mid-motion, cue exit) and a visual QA checklist."
+    }
+  ]
+}
