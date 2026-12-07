@@ -70,6 +70,10 @@ Add to your MCP client configuration (Claude Desktop / Cursor / Windsurf):
 npm test
 ```
 
+## MCP Registry & Inspector
+
+Browse `hardsub-check-mcp` tools or test the server using [Glama MCP Servers](https://glama.ai/mcp/servers) and [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## License
 
 MIT — built and maintained alongside [CleanVideoText](https://cleanvideotext.com/).
