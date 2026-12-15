@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.nuco1231231321/hardsub-check-mcp",
+  "name": "io.github.Nuco1231231321/hardsub-check-mcp",
   "title": "hardsub-check-mcp",
   "description": "Check soft vs burned-in video subtitles locally via ffprobe/ffmpeg and build safe FFmpeg commands.",
   "version": "1.0.0",
