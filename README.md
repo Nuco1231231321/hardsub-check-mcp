@@ -23,42 +23,44 @@ Before trying to erase text or captions from a video, the single most important 
    - `delogo` (static corner mark interpolation, with moving-shot caveats)
 3. **`build_boundary_frame_checks`** — Generates 3-frame PNG extraction commands (cue entry, mid-motion, cue exit) + a visual QA checklist before committing to a full-clip cleanup.
 
-## Quick Start (CLI)
+## Quick Start (MCP Server via Docker / GHCR)
 
-Requirements: Node.js >= 18 and `ffmpeg` / `ffprobe` in `PATH`.
-
-```bash
-# Check if subtitles are soft tracks or burned into pixels
-npx -y hardsub-check-mcp inspect /path/to/video.mp4
-
-# Generate a lossless 5-second motion test slice
-npx -y hardsub-check-mcp command /path/to/video.mp4 --mode slice_test_clip --start 8 --duration 5
-
-# Generate 3-frame boundary QA commands
-npx -y hardsub-check-mcp frames cleaned-5s.mp4 --times 1.2,2.5,3.9
-```
-
-## Quick Start (MCP Server)
-
-### Claude Code
-
-```bash
-claude mcp add hardsub-check -- npx -y hardsub-check-mcp
-```
-
-### Claude Desktop / Cursor / Windsurf
-
-Add to your MCP client configuration:
+Runs cleanly in an isolated container with `ffmpeg` pre-installed (mount your local media directory to `/work`):
 
 ```json
 {
   "mcpServers": {
     "hardsub-check": {
-      "command": "npx",
-      "args": ["-y", "hardsub-check-mcp"]
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "/path/to/videos:/work:ro",
+        "ghcr.io/nuco1231231321/hardsub-check-mcp:1.0.0"
+      ]
     }
   }
 }
+```
+
+## Quick Start (Local Node.js CLI)
+
+Requirements: Node.js >= 18 and `ffmpeg` / `ffprobe` in `PATH`.
+
+```bash
+git clone https://github.com/Nuco1231231321/hardsub-check-mcp.git
+cd hardsub-check-mcp
+
+# Check if subtitles are soft tracks or burned into pixels
+node bin/hardsub-check.mjs inspect /path/to/video.mp4
+
+# Generate a lossless 5-second motion test slice
+node bin/hardsub-check.mjs command /path/to/video.mp4 --mode slice_test_clip --start 8 --duration 5
+
+# Generate 3-frame boundary QA commands
+node bin/hardsub-check.mjs frames cleaned-5s.mp4 --times 1.2,2.5,3.9
 ```
 
 ## Decision Guide: What to do after inspection

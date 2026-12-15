@@ -11,9 +11,8 @@
   "websiteUrl": "https://cleanvideotext.com/remove-subtitles-from-video",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "hardsub-check-mcp",
-      "version": "1.0.0",
+      "registryType": "oci",
+      "identifier": "ghcr.io/nuco1231231321/hardsub-check-mcp:1.0.0",
       "transport": {
         "type": "stdio"
       }
