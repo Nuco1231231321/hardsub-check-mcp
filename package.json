@@ -2,8 +2,17 @@
   "name": "hardsub-check-mcp",
   "version": "1.0.0",
   "description": "Zero-dependency CLI & MCP Server to inspect whether video subtitles are removable soft tracks or burned-in hardsubs, and generate lossless FFmpeg cleanup & boundary-check commands.",
+  "mcpName": "io.github.nuco1231231321/hardsub-check-mcp",
   "type": "module",
   "license": "MIT",
+  "author": "CleanVideoText <support@cleanvideotext.com> (https://cleanvideotext.com)",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
   "bin": {
     "hardsub-check": "./bin/hardsub-check.mjs",
     "hardsub-check-mcp": "./bin/hardsub-check.mjs"
@@ -29,6 +38,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Nuco1231231321/hardsub-check-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Nuco1231231321/hardsub-check-mcp/issues"
   },
   "engines": {
     "node": ">=18.0.0"

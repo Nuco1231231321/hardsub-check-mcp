@@ -29,25 +29,33 @@ Requirements: Node.js >= 18 and `ffmpeg` / `ffprobe` in `PATH`.
 
 ```bash
 # Check if subtitles are soft tracks or burned into pixels
-node bin/hardsub-check.mjs inspect /path/to/video.mp4
+npx -y hardsub-check-mcp inspect /path/to/video.mp4
 
 # Generate a lossless 5-second motion test slice
-node bin/hardsub-check.mjs command /path/to/video.mp4 --mode slice_test_clip --start 8 --duration 5
+npx -y hardsub-check-mcp command /path/to/video.mp4 --mode slice_test_clip --start 8 --duration 5
 
 # Generate 3-frame boundary QA commands
-node bin/hardsub-check.mjs frames cleaned-5s.mp4 --times 1.2,2.5,3.9
+npx -y hardsub-check-mcp frames cleaned-5s.mp4 --times 1.2,2.5,3.9
 ```
 
 ## Quick Start (MCP Server)
 
-Add to your MCP client configuration (Claude Desktop / Cursor / Windsurf):
+### Claude Code
+
+```bash
+claude mcp add hardsub-check -- npx -y hardsub-check-mcp
+```
+
+### Claude Desktop / Cursor / Windsurf
+
+Add to your MCP client configuration:
 
 ```json
 {
   "mcpServers": {
     "hardsub-check": {
-      "command": "node",
-      "args": ["/absolute/path/to/hardsub-check-mcp/bin/hardsub-check.mjs", "--mcp"]
+      "command": "npx",
+      "args": ["-y", "hardsub-check-mcp"]
     }
   }
 }
